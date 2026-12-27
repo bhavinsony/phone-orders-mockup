@@ -568,6 +568,41 @@
   .wa-empty-tip .ic{width:13px;height:13px;color:#738579;margin-top:1px;flex:0 0 auto}
   .wa-empty-tip b{color:#24392B;font-weight:800}
 
+  /* follow-up message merge state */
+  .wa-cart{
+    display:flex;align-items:center;justify-content:space-between;gap:6px;background:#F0F8EC;border:1px solid #C9E0C3;border-radius:10px;
+    padding:4px 8px;margin:1px 0 2px;font-size:9.3px;font-weight:800;color:#1F4D2B;line-height:1.25;
+  }
+  .wa-cart .left{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wa-cart .ic{width:12px;height:12px;color:var(--primary-dark);flex:0 0 auto}
+  .wa-cart .after{color:var(--primary-dark);font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .wa-new{
+    display:inline-block;background:var(--green-bg);color:var(--primary-dark);border:1px solid #C7DFC0;border-radius:4px;
+    padding:0 4px;font-size:7.4px;font-weight:900;letter-spacing:.45px;line-height:1.55;vertical-align:1.5px;margin-left:3px;
+  }
+  .wa-dup-row{display:flex;align-items:center;gap:5px;margin-top:3px;min-width:0}
+  .wa-dup-txt{font-size:8.8px;font-weight:700;color:#5D6F61;white-space:nowrap;line-height:1.3}
+  .merge-seg{display:inline-flex;background:#F1F5F2;border:1px solid #DCE6D8;border-radius:7px;padding:1.5px;gap:1.5px;flex:0 0 auto}
+  .merge-seg span{font-size:8.4px;font-weight:900;padding:2px 5px;border-radius:5px;color:#5E7063;line-height:1.25;white-space:nowrap}
+  .merge-seg span.on{background:var(--primary);color:#fff}
+  .wa-item-amt.plus{color:var(--primary-dark)}
+  .wa-item.dup{padding-bottom:6px}
+  .stage-grid .merge-panel{border-radius:20px;padding:16px;margin:0;align-self:start;box-shadow:var(--shadow-card)}
+  .stage-grid .merge-panel h3{font-size:13.5px;margin-bottom:3px}
+  .stage-grid .merge-panel .ph-sub{margin-bottom:10px}
+  .merge-table{width:100%;border-collapse:collapse;font-size:10.8px;line-height:1.45}
+  .merge-table th{font-size:8.5px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#7B897D;text-align:left;padding:0 8px 6px 0}
+  .merge-table td{padding:7px 8px 7px 0;border-top:1px solid #EDF2EB;vertical-align:top;color:#4C5E51}
+  .merge-table tr td:first-child{font-weight:800;color:#1D2E22;width:20%}
+  .merge-table tr td:nth-child(2){width:38%}
+  .merge-table tr td:nth-child(3){width:42%}
+  .merge-table td.today{color:#6C5A48}
+  .merge-table td.new{color:#1F4D2B}
+  .merge-table b{font-weight:800}
+  .merge-table .tg{display:inline-block;border-radius:5px;padding:1px 5px;font-size:8px;font-weight:900;letter-spacing:.3px;line-height:1.45;text-transform:uppercase;margin-right:4px}
+  .merge-table .tg.bad{background:#FFF1E8;color:#B24600}
+  .merge-table .tg.good{background:#EAF5E7;color:#1F5B27}
+
   .wa-foot{flex:0 0 auto;border-top:1px solid var(--divider);padding:7px 12px 0;background:#fff}
   .wa-stock-banner{
     display:flex;align-items:flex-start;gap:5px;margin-bottom:6px;padding:5px 7px;border-radius:9px;background:var(--orange-bg);
@@ -740,6 +775,9 @@
     .note{font-size:12px}
     .vs{font-size:11.2px}
     .panel,.prio-col,.map-col{padding:13px}
+    .merge-table{font-size:10px}
+    .merge-table th{font-size:8px}
+    .merge-table td{padding:6px 6px 6px 0}
   }
   @media (max-width:390px){
     .phone{zoom:.79}
@@ -1255,7 +1293,7 @@
   <section class="section" id="paste">
     <div class="sec-head"><span class="sec-num">02</span><h2>The Paste WhatsApp sheet: from viewer to control panel</h2></div>
     <p class="sec-note">
-      Today the sheet reads the clipboard on open, fills a 4-line box and shows a read-only list with checkboxes. It <b>parses well</b>, but when it gets one line wrong the operator cannot fix it inside the sheet. Left is the current popup; right is the proposed one. Toggle <b>Parsed / Nothing matched</b> under the proposed phone to see both outcomes.
+      Today the sheet reads the clipboard on open, fills a 4-line box and shows a read-only list with checkboxes. It <b>parses well</b>, but when it gets one line wrong the operator cannot fix it inside the sheet. Left is the current popup; right is the proposed one. Toggle <b>Parsed / Nothing matched</b> under the proposed phone to see both outcomes. The next row covers the <b>follow-up case</b>: a second WhatsApp message arriving while an order is already open.
     </p>
     <div class="stage-grid">
 
@@ -1579,6 +1617,220 @@ Flat 402 Sunshine Heights, 6 pm</div>
         </div>
       </article>
 
+      <!-- FOLLOW-UP WHATSAPP MESSAGE -->
+      <article class="stage">
+        <div class="stage-top">
+          <span class="tag">Proposed · Follow-up WhatsApp message</span>
+          <div class="stage-top-right"><span class="pill-soft">2 already in order · 1 new</span><span class="pill-soft">Cart preserved</span></div>
+        </div>
+        <div class="stage-body">
+          <div class="phone-col">
+            <div class="phone" id="phone-paste-followup">
+              <div class="screen sheet-screen">
+                <div class="statusbar">
+                  <span>11:58</span>
+                  <span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span> 4G <span class="battery"><i></i></span></span>
+                </div>
+                <div class="sheet-under">
+                  <div class="under-title">Phone Orders<span class="under-sub">New order</span></div>
+                  <span class="under-ico"><svg class="ic"><use href="#i-receipt"/></svg></span>
+                </div>
+                <div class="sheet-dim"></div>
+
+                <div class="wa-sheet">
+                  <div class="wa-grab"></div>
+                  <div class="wa-head">
+                    <div class="wa-ico"><svg class="ic"><use href="#i-chat"/></svg></div>
+                    <div class="wa-titles">
+                      <div class="wa-kicker">Phone order &middot; follow-up</div>
+                      <div class="wa-title">Paste WhatsApp order</div>
+                      <div class="wa-sub">2 already in order &middot; 1 new &middot; +Rs 70</div>
+                    </div>
+                    <span class="wa-close"><svg class="ic"><use href="#i-x"/></svg></span>
+                  </div>
+
+                  <div class="wa-input-wrap">
+                    <div class="wa-input-top">
+                      <div class="wa-input-lab">WHATSAPP CHAT <span class="wa-source"><svg class="ic"><use href="#i-check"/></svg>From clipboard</span></div>
+                      <div class="wa-input-actions">
+                        <span class="wa-tiny"><svg class="ic"><use href="#i-clipboard"/></svg>Paste again</span>
+                        <span class="wa-tiny clear"><svg class="ic"><use href="#i-x"/></svg>Clear</span>
+                      </div>
+                    </div>
+                    <div class="wa-textbox clean">1kg bataka, 1 kg kanda, 1 judi kothmir
+7 pm
+thodi mirchi muki dejo plz</div>
+                    <div class="wa-edit-hint"><svg class="ic"><use href="#i-edit"/></svg>Editable &mdash; merge preview below updates as you type.</div>
+                  </div>
+
+                  <div class="wa-body">
+                    <div class="wa-meta-chips">
+                      <span class="wa-chip">Gujarati / Gujlish</span>
+                      <span class="wa-chip">Second message</span>
+                    </div>
+
+                    <div class="wa-cart mark" data-n="1">
+                      <span class="left"><svg class="ic"><use href="#i-basket"/></svg>In this order: 3 items &middot; Rs 95</span>
+                      <span class="after">&rarr; Rs 165</span>
+                    </div>
+
+                    <div class="wa-label"><span>Items found</span><b>+Rs 70</b></div>
+                    <div class="wa-items mark" data-n="2">
+                      <div class="wa-item dup">
+                        <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <span class="wa-thumb" style="background:#FBF1E4">🥔</span>
+                        <div class="wa-item-mid">
+                          <div class="wa-item-name">Potato</div>
+                          <div class="wa-item-src">from <b>“1kg bataka”</b> &middot; Rs 30/kg</div>
+                          <div class="wa-dup-row">
+                            <span class="wa-dup-txt">In order: 2 kg</span>
+                            <span class="merge-seg"><span class="on">Add +1 kg</span><span>Replace</span></span>
+                          </div>
+                        </div>
+                        <div class="wa-item-right">
+                          <span class="qty-edit">+1 kg <svg class="ic"><use href="#i-edit"/></svg></span>
+                          <span class="wa-item-amt plus">+Rs 30</span>
+                        </div>
+                      </div>
+                      <div class="wa-item dup">
+                        <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <span class="wa-thumb" style="background:#EEF8EE">🌿</span>
+                        <div class="wa-item-mid">
+                          <div class="wa-item-name">Coriander</div>
+                          <div class="wa-item-src">from <b>“1 judi kothmir”</b> &middot; Rs 15/bunch</div>
+                          <div class="wa-dup-row">
+                            <span class="wa-dup-txt">In order: 1 bunch</span>
+                            <span class="merge-seg"><span class="on">Add +1</span><span>Replace</span></span>
+                          </div>
+                        </div>
+                        <div class="wa-item-right">
+                          <span class="qty-edit">+1 bunch <svg class="ic"><use href="#i-edit"/></svg></span>
+                          <span class="wa-item-amt plus">+Rs 15</span>
+                        </div>
+                      </div>
+                      <div class="wa-item new">
+                        <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <span class="wa-thumb" style="background:#FBF4E6">🧅</span>
+                        <div class="wa-item-mid">
+                          <div class="wa-item-name">Onion <span class="wa-new">NEW</span></div>
+                          <div class="wa-item-src">from <b>“1 kg kanda”</b> &middot; Rs 25/kg</div>
+                        </div>
+                        <div class="wa-item-right">
+                          <span class="qty-edit">1 kg <svg class="ic"><use href="#i-edit"/></svg></span>
+                          <span class="wa-item-amt">Rs 25</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="wa-label amber"><span>Still open from first message</span><b>1 line</b></div>
+                    <div class="wa-decide mark" data-n="3">
+                      <div class="wa-decide-top">
+                        <div class="wa-thumb alert"><svg class="ic"><use href="#i-alert"/></svg></div>
+                        <div class="wa-decide-mid">
+                          <div class="wa-decide-line"><b>“2 judi unrecognisedlalbhaji”</b></div>
+                          <div class="wa-decide-sub">Kept on this order until resolved &mdash; a new paste does not reset it.</div>
+                        </div>
+                      </div>
+                      <div class="wa-decide-actions">
+                        <span class="dbtn add"><svg class="ic"><use href="#i-plus"/></svg>Add as unlisted</span>
+                        <span class="dbtn match">Match item<svg class="ic"><use href="#i-chev-down"/></svg></span>
+                        <span class="dbtn ignore">Ignore</span>
+                      </div>
+                    </div>
+
+                    <div class="wa-label"><span>Also found</span><b>only if ticked</b></div>
+                    <div class="wa-also mark" data-n="4">
+                      <div class="wa-also-row off">
+                        <span class="cbox off"></span>
+                        <div class="wa-also-mid">
+                          <div class="wa-also-name">Deliver by &middot; new message says 7 pm</div>
+                          <div class="wa-also-val">Keep 6 pm &mdash; tick to change to 7 pm</div>
+                        </div>
+                      </div>
+                      <div class="wa-also-row">
+                        <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <div class="wa-also-mid">
+                          <div class="wa-also-name">Packer note</div>
+                          <div class="wa-also-val">Already in order &mdash; not duplicated</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="wa-foot">
+                    <div class="wa-btn-row">
+                      <span class="wa-btn cancel">Cancel</span>
+                      <span class="wa-btn primary"><svg class="ic"><use href="#i-plus"/></svg>Add to order &middot; +Rs 70</span>
+                    </div>
+                    <div class="home-ind"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <div class="notes-eyebrow">A second message is a delta, not a reset</div>
+            <div class="note"><span class="num">1</span><div><b>The cart is never cleared.</b> The top strip shows the open order: <b>3 items &middot; Rs 95 &rarr; Rs 165</b>. Clearing the paste box, or pasting a second message, only touches what the new message adds or changes.</div></div>
+            <div class="note"><span class="num">2</span><div><b>Duplicates become an explicit choice.</b> “1kg bataka” matches existing Potato 2 kg. Default is <b>Add +1 kg &rarr; 3 kg</b> (append); switch that row to <b>Replace</b> only when the customer is correcting. New items are tagged <b>NEW</b> and marked with their picture.</div></div>
+            <div class="note"><span class="num">3</span><div><b>Earlier unmatched lines stay open.</b> The line from the first message remains under “Still open from first message” with its actions. Today a new paste replaces that warning list, so an unresolved item can vanish.</div></div>
+            <div class="note"><span class="num">4</span><div><b>Existing details are protected.</b> A new time is an opt-in tick (<b>6 pm &rarr; 7 pm</b>, off by default), so the existing 6 pm stays. A note already in the order is shown as “Already in order &mdash; not duplicated”.</div></div>
+            <div class="vs">
+              <div class="row"><span class="lab">Bottom line</span>Footer reads <b>Add to order &middot; +Rs 70</b>, not “Add 3 items”. The preview shows the delta before anything is touched.</div>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- MERGE RULES PANEL -->
+      <div class="panel merge-panel">
+        <h3>Second WhatsApp message: today vs proposed</h3>
+        <p class="ph-sub">What the current code actually does when the same order receives another paste, and how the proposal changes it. The cart is already preserved today &mdash; the real gap is that a repeat item silently overwrites instead of appending.</p>
+        <table class="merge-table">
+          <thead>
+            <tr><th>Area</th><th>Today in code</th><th>Proposed</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Existing cart</td>
+              <td class="today"><span class="tg bad">Kept</span>Untouched; only the new message is merged in.</td>
+              <td class="new"><span class="tg good">Kept</span>Same, and shown up front as <b>3 items &middot; Rs 95 &rarr; Rs 165</b>.</td>
+            </tr>
+            <tr>
+              <td>Same item again</td>
+              <td class="today"><span class="tg bad">Overwrites</span>Existing Potato <b>2 kg</b> + new <b>1 kg</b> becomes <b>1 kg</b>; no warning.</td>
+              <td class="new"><span class="tg good">Append default</span><b>Add +1 kg &rarr; 3 kg</b>; per-row <b>Replace</b> only when it is a correction.</td>
+            </tr>
+            <tr>
+              <td>New item</td>
+              <td class="today"><span class="tg bad">Appends</span>Added to the end of the cart &mdash; this part already works.</td>
+              <td class="new"><span class="tg good">Appends</span>Tagged <b>NEW</b> so the operator sees it was not on the order before.</td>
+            </tr>
+            <tr>
+              <td>Earlier unmatched</td>
+              <td class="today"><span class="tg bad">Resets</span>Warning list is replaced by only the new message’s unmatched lines.</td>
+              <td class="new"><span class="tg good">Stays open</span>Carried forward under “Still open from first message” until resolved.</td>
+            </tr>
+            <tr>
+              <td>Address / time</td>
+              <td class="today"><span class="tg bad">Ignores</span>Only fills empty fields; a difference is never shown.</td>
+              <td class="new"><span class="tg good">Opt-in</span>Shows <b>6 pm &rarr; 7 pm</b> unticked; existing value stays unless ticked.</td>
+            </tr>
+            <tr>
+              <td>Packer note</td>
+              <td class="today"><span class="tg bad">Partial dedupe</span>Only checks the word “chillies”; other repeated notes can double up.</td>
+              <td class="new"><span class="tg good">No duplicate</span>Shows “Already in order &mdash; not duplicated”.</td>
+            </tr>
+            <tr>
+              <td>Clearing the box</td>
+              <td class="today"><span class="tg bad">Safe</span>Clear resets only the sheet text and preview; the cart stays.</td>
+              <td class="new"><span class="tg good">Safe</span>Same &mdash; the cart is never a function of the paste box.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="map-foot"><b>Rule:</b> a follow-up WhatsApp message is a <b>delta</b> to the open order, not a replacement. Show the delta, default to <b>append</b>, and make <b>Replace</b> a deliberate per-line choice.</div>
+      </div>
+
     </div>
   </section>
 
@@ -1586,7 +1838,7 @@ Flat 402 Sunshine Heights, 6 pm</div>
   <section class="section" id="priority">
     <div class="sec-head"><span class="sec-num">03</span><h2>What to change, in order</h2></div>
     <p class="sec-note">
-      Start with <b>P0</b>: subtraction and placement changes that need no new data, no schema and no change to save or validation rules. <b>P1</b> adds picker speed and the Paste WhatsApp sheet controls, including two small behaviour additions (one-tap usuals and resolving an unmatched line in-sheet). <b>P2</b> is code-mode and copy polish.
+      Start with <b>P0</b>: subtraction and placement changes that need no new data, no schema and no change to save or validation rules. <b>P1</b> adds picker speed and the Paste WhatsApp sheet controls, including three behaviour additions (one-tap usuals, resolving an unmatched line in-sheet, and explicit append/replace for follow-up messages). <b>P2</b> is code-mode and copy polish.
     </p>
 
     <div class="prio-grid">
@@ -1676,6 +1928,13 @@ Flat 402 Sunshine Heights, 6 pm</div>
           <div class="change"><span class="from">Read-only checkboxes + “check manually” dead end</span><span class="to">Fix qty, resolve misses and opt out of details in-sheet</span></div>
           <div class="pmeta"><span class="ptag med">Medium effort</span><span class="ptag high">High impact</span></div>
         </div>
+
+        <div class="pitem">
+          <div class="pitem-top"><span class="pnum">12</span><h3>Paste sheet: follow-up messages append, never reset</h3></div>
+          <div class="ptext">A second WhatsApp message is a <b>delta</b> to the open order. Keep the cart, show <b>In this order: 3 items · Rs 95 → Rs 165</b>, and for a product already in the order default to <b>Add +qty</b> with a per-row <b>Replace</b> toggle. Tag new items <b>NEW</b>. Carry earlier unmatched lines forward under “Still open”. Keep existing time/address/note unless the operator ticks a change. Footer: <b>Add to order · +Rs 70</b>.</div>
+          <div class="change"><span class="from">Same item silently overwritten; earlier unmatched list reset</span><span class="to">Explicit append/replace preview; cart and open lines preserved</span></div>
+          <div class="pmeta"><span class="ptag med">Medium effort</span><span class="ptag high">High impact</span></div>
+        </div>
       </div>
 
       <!-- P2 -->
@@ -1684,20 +1943,20 @@ Flat 402 Sunshine Heights, 6 pm</div>
         <div class="prio-sub">Small cleanups that make the remaining states feel as considered as the main form.</div>
 
         <div class="pitem">
-          <div class="pitem-top"><span class="pnum">12</span><h3>Declutter code mode</h3></div>
+          <div class="pitem-top"><span class="pnum">13</span><h3>Declutter code mode</h3></div>
           <div class="ptext">Show the last-added tape only after an add. Remove the empty hint card, the separate Clear Code row, the helper sentence, the blank prefix spacer and the duplicate footer. Neutral CLR / Undo; keep the keypad anchored low with Add directly under it.</div>
           <div class="change"><span class="from">Tape + Clear Code + helper + footer ≈ 150px</span><span class="to">Code box, preview, keypad, Add — no scroll</span></div>
           <div class="pmeta"><span class="ptag low">Low effort</span><span class="ptag med">Medium impact</span></div>
         </div>
 
         <div class="pitem">
-          <div class="pitem-top"><span class="pnum">13</span><h3>Copy &amp; touch audit</h3></div>
+          <div class="pitem-top"><span class="pnum">14</span><h3>Copy &amp; touch audit</h3></div>
           <div class="ptext">Pluralise properly (“1 item / 3 items”), keep “Paste WhatsApp” as the consistent label for that action, keep helper text at 4.5:1 contrast, and keep every remove / contacts / mic / send target at 48dp. On Delivery, keep address and Deliver by inline and required &mdash; they are not optional like time/note on Pickup.</div>
           <div class="pmeta"><span class="ptag low">Low effort</span><span class="ptag med">Medium impact</span></div>
         </div>
 
         <div class="pitem">
-          <div class="pitem-top"><span class="pnum">14</span><h3>Leave these alone</h3></div>
+          <div class="pitem-top"><span class="pnum">15</span><h3>Leave these alone</h3></div>
           <div class="ptext">The read-back sheet with its hero total, offline-first local save + retry banner, queue badge and ready strip, history doorway, swipe-to-delete + red bin, stock cues on tiles and lines, auto-read clipboard on sheet open, the parser itself, and the green app bar. They already earn their place.</div>
           <div class="pmeta"><span class="ptag keep">Keep as is</span><span class="ptag low">No work</span></div>
         </div>
@@ -1799,6 +2058,7 @@ Flat 402 Sunshine Heights, 6 pm</div>
           <li><span class="tick">&times;</span><div><b>Empty code tape hint, Clear Code row, helper copy, code-mode footer.</b></div></li>
           <li><span class="tick">&times;</span><div><b>“item(s)” copy</b>; use item / items.</div></li>
           <li><span class="tick">&times;</span><div><b>Paste sheet:</b> header Clipboard button, “Matched items (N)” + “N of N matched” duplicate count, “Not auto-matched (check manually)” strip, disabled “Add 0 item(s)”, duplicate footer stock banner.</div></li>
+          <li><span class="tick">&times;</span><div><b>Follow-up paste:</b> silent same-item overwrite (new qty replaces old) and resetting earlier unmatched lines when a new message is applied.</div></li>
         </ul>
       </div>
       <div class="map-col move">
@@ -1815,6 +2075,7 @@ Flat 402 Sunshine Heights, 6 pm</div>
           <li><span class="tick">&rarr;</span><div><b>Missing-caller cue</b> &rarr; into the collapsed summary in amber; keep blocker line only when blocked.</div></li>
           <li><span class="tick">&rarr;</span><div><b>Usuals</b> &rarr; a compact one-tap chip row shown only for a known caller.</div></li>
           <li><span class="tick">&rarr;</span><div><b>Paste sheet:</b> Paste again / Clear &rarr; input block; product thumbnail + source phrase + qty-edit pill &rarr; each item row (“?” tile for unmatched); stock cue &rarr; inline only; address / time / note &rarr; checkable “Also found” rows.</div></li>
+          <li><span class="tick">&rarr;</span><div><b>Follow-up paste:</b> “In this order” delta strip at top; matching item &rarr; <b>Add +qty</b> (default) / <b>Replace</b> per row; new items &rarr; <b>NEW</b> tag; earlier unmatched &rarr; “Still open” card; changed time/address &rarr; opt-in tick; footer &rarr; <b>Add to order · +Rs X</b>.</div></li>
         </ul>
       </div>
       <div class="map-col keep">
@@ -1831,7 +2092,7 @@ Flat 402 Sunshine Heights, 6 pm</div>
           <li><span class="tick">&#10003;</span><div><b>Swipe-to-delete + red outline bin, 48dp targets.</b></div></li>
           <li><span class="tick">&#10003;</span><div><b>3-column dense product grid, selected border, qty badge, low/out stock cues.</b></div></li>
           <li><span class="tick">&#10003;</span><div><b>Voice mic docked in the picker footer</b> in grid mode, as today.</div></li>
-          <li><span class="tick">&#10003;</span><div><b>Paste sheet foundations:</b> auto-read clipboard on open, language / skipped chips, the parser, include checkboxes, non-blocking stock warnings, and the existing header/footer sheet pattern.</div></li>
+          <li><span class="tick">&#10003;</span><div><b>Paste sheet foundations:</b> auto-read clipboard on open, language / skipped chips, the parser, include checkboxes, non-blocking stock warnings, the existing header/footer sheet pattern, and the fact that the cart is already kept when a new paste is applied.</div></li>
         </ul>
         <div class="map-foot"><b>Rule of thumb:</b> if a control does not help take the order, read back the total, or keep it safe offline, it should not be on the first viewport.</div>
       </div>
@@ -1850,7 +2111,7 @@ Flat 402 Sunshine Heights, 6 pm</div>
       <div class="feel"><span class="k">1</span><div><b>First open:</b> one obvious green button in the thumb zone &mdash; Add items. No grey dead button, no scolding line.</div></div>
       <div class="feel"><span class="k">2</span><div><b>Mid-call:</b> items are the screen. Caller is one compact line until needed, and says exactly what is missing.</div></div>
       <div class="feel"><span class="k">3</span><div><b>Picking:</b> a full extra row of produce; search, filter and # Code are labelled words; usuals repeat in one tap.</div></div>
-      <div class="feel"><span class="k">4</span><div><b>Pasting:</b> sees what was understood, fixes a qty or an unmatched line in place, and nothing switches to Delivery without a tick.</div></div>
+      <div class="feel"><span class="k">4</span><div><b>Pasting:</b> sees what was understood, fixes a qty or an unmatched line in place, and a second WhatsApp message appends into the open order without clearing it &mdash; with Add or Replace chosen explicitly.</div></div>
       <div class="feel"><span class="k">5</span><div><b>Code entry:</b> keypad and Add sit under the thumb with no scroll, and orange only appears when something needs attention.</div></div>
     </div>
   </section>
