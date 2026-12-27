@@ -419,6 +419,163 @@
   }
   .code-add .ic{width:18px;height:18px}
 
+  /* ============ WHATSAPP PASTE SHEET ============ */
+  .sheet-screen{background:#0E1B12}
+  .sheet-under{position:absolute;top:22px;left:0;right:0;height:64px;background:var(--primary-dark);overflow:hidden}
+  .sheet-under .under-title{position:absolute;left:54px;top:13px;color:rgba(255,255,255,.82);font-size:14px;font-weight:800;line-height:1.15}
+  .sheet-under .under-sub{display:block;font-size:9px;color:rgba(167,243,208,.75);font-weight:600;margin-top:1px}
+  .sheet-under .under-ico{position:absolute;right:44px;top:18px;color:rgba(255,255,255,.7)}
+  .sheet-under .under-ico .ic{width:16px;height:16px}
+  .sheet-dim{position:absolute;top:22px;left:0;right:0;bottom:0;background:rgba(4,14,8,.55);z-index:1}
+  .wa-sheet{
+    position:absolute;left:0;right:0;top:58px;bottom:0;background:#fff;border-radius:22px 22px 0 0;z-index:2;
+    display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -14px 34px rgba(0,0,0,.35);
+  }
+  .wa-grab{height:16px;flex:0 0 16px;display:flex;align-items:center;justify-content:center;padding-top:8px}
+  .wa-grab::after{content:"";width:36px;height:4px;border-radius:2px;background:var(--divider)}
+  .wa-head{display:flex;align-items:flex-start;gap:9px;padding:2px 10px 7px 12px;border-bottom:1px solid var(--divider);flex:0 0 auto}
+  .wa-ico{width:38px;height:38px;border-radius:12px;background:var(--green-bg);display:grid;place-items:center;color:var(--whatsapp);flex:0 0 auto}
+  .wa-ico .ic{width:20px;height:20px}
+  .wa-titles{flex:1;min-width:0;padding-top:1px}
+  .wa-kicker{font-size:8.6px;font-weight:900;letter-spacing:.8px;color:#737F78;text-transform:uppercase;line-height:1.2}
+  .wa-title{font-size:16.4px;font-weight:800;color:#17191C;line-height:1.2;letter-spacing:-.2px;margin-top:1px}
+  .wa-head.current .wa-title{font-size:16.2px}
+  .wa-sub{font-size:10.2px;font-weight:600;color:#4E5459;line-height:1.3;margin-top:2px}
+  .wa-sub.amber{color:var(--orange)}
+  .wa-clip-btn{
+    display:inline-flex;align-items:center;gap:3px;height:29px;padding:0 7px;border-radius:9px;border:1px solid #D4E0D1;
+    background:#fff;color:var(--primary-dark);font-size:10px;font-weight:800;white-space:nowrap;flex:0 0 auto;margin-top:3px;
+  }
+  .wa-clip-btn .ic{width:12px;height:12px}
+  .wa-close{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--muted);flex:0 0 auto;margin-top:2px}
+  .wa-close .ic{width:17px;height:17px}
+
+  .wa-input-wrap{padding:6px 12px 5px;flex:0 0 auto}
+  .wa-input-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px;min-height:23px}
+  .wa-input-lab{display:flex;align-items:center;gap:5px;font-size:8.5px;font-weight:900;letter-spacing:.7px;color:#526457;white-space:nowrap;min-width:0}
+  .wa-source{display:inline-flex;align-items:center;gap:2px;background:var(--green-bg);color:var(--primary-dark);border-radius:999px;padding:1.5px 6px;font-size:8.4px;font-weight:900;letter-spacing:0;text-transform:none;white-space:nowrap}
+  .wa-source .ic{width:9px;height:9px;stroke-width:2.6}
+  .wa-input-actions{display:flex;align-items:center;gap:3px;flex:0 0 auto}
+  .wa-tiny{
+    display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 7px;border-radius:8px;border:1px solid #D4E0D1;background:#fff;
+    color:#2A4A34;font:inherit;font-size:9.3px;font-weight:800;white-space:nowrap;
+  }
+  .wa-tiny .ic{width:11px;height:11px}
+  .wa-tiny.clear{border-color:transparent;background:transparent;color:#69796D;padding:0 3px}
+  .wa-textbox{
+    border:1px solid #D6E0D3;background:#F7F9F5;border-radius:12px;padding:8px 9px;font-size:11.1px;line-height:1.5;color:#243528;
+    position:relative;white-space:pre-line;
+  }
+  .wa-textbox.current{min-height:88px;padding-right:26px}
+  .wa-textbox.clean{border:1.5px solid #C9DFC3;background:#FBFDFA;min-height:70px;padding:6px 9px;line-height:1.45}
+  .wa-textbox.clean.tall{min-height:80px}
+  .wa-clear-abs{position:absolute;top:6px;right:5px;width:20px;height:20px;display:grid;place-items:center;color:#7A897D}
+  .wa-clear-abs .ic{width:13px;height:13px}
+  .wa-edit-hint{display:flex;align-items:center;gap:4px;font-size:8.8px;line-height:1.3;color:#78887C;margin-top:2px;padding-left:2px}
+  .wa-edit-hint .ic{width:10px;height:10px}
+
+  .wa-body{flex:1;min-height:0;overflow:hidden;padding:2px 12px 2px}
+  .wa-meta-chips{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:2px 0 1px}
+  .wa-chip{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:800;color:#56685B;background:#F5F8F3;border:1px solid #DEE8DB;border-radius:999px;padding:2px 6px;line-height:1.35;white-space:nowrap}
+  .wa-chip.warn{color:#8A5600;background:#FFF8E8;border-color:#F1D9A8}
+  .wa-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:8.5px;font-weight:900;letter-spacing:.75px;text-transform:uppercase;color:#68796C;margin:5px 1px 3px;line-height:1.25}
+  .wa-label b{color:var(--primary-dark);font-weight:900}
+  .wa-label.amber{color:#9A5B00}
+  .wa-label.plain{font-size:11px;font-weight:800;letter-spacing:0;text-transform:none;color:#2A3B2F;margin-top:5px;margin-bottom:4px}
+
+  /* current sheet rows */
+  .wa-check-row{display:flex;align-items:flex-start;gap:7px;padding:6px 1px;border-bottom:1px solid #EEF2EC}
+  .wa-check-row:last-child{border-bottom:none}
+  .cbox{width:18px;height:18px;border-radius:4px;border:2px solid var(--primary);background:var(--primary);display:grid;place-items:center;color:#fff;flex:0 0 auto;margin-top:1px}
+  .cbox .ic{width:11px;height:11px;stroke-width:2.8}
+  .cbox.off{background:#fff;border-color:#A7B5AA}
+  .wa-check-mid{flex:1;min-width:0}
+  .wa-check-name{font-size:12.8px;font-weight:800;color:#17271C;line-height:1.25}
+  .wa-check-sub{font-size:10.5px;color:#4E5459;line-height:1.35;margin-top:1px;font-variant-numeric:tabular-nums}
+  .wa-check-stock{font-size:10px;font-weight:800;color:var(--orange);line-height:1.3;margin-top:1px}
+  .wa-info-box{background:var(--green-bg);border-radius:10px;padding:7px 8px;font-size:10.2px;line-height:1.45;color:#1F3A26;margin:6px 0 5px;white-space:pre-line}
+  .wa-warn-box{background:var(--orange-bg);border-radius:10px;padding:7px 8px;font-size:10.2px;line-height:1.4;color:#2A1A0E}
+
+  /* proposed sheet rows */
+  .wa-item{display:flex;align-items:flex-start;gap:7px;background:#fff;border:1px solid #E3EAE0;border-radius:12px;padding:5px 7px;margin-bottom:4px}
+  .wa-item.skipped{background:#FAFBF9;opacity:.62}
+  .wa-item .cbox{width:18px;height:18px}
+  .wa-item-mid{flex:1;min-width:0}
+  .wa-item-name{font-size:12.3px;font-weight:800;color:#142418;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wa-item-src{font-size:9.4px;color:#6B7B6F;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wa-item-src b{font-weight:700;color:#4C5E51}
+  .wa-item-stock{font-size:9.4px;font-weight:800;color:var(--orange);line-height:1.3;margin-top:1px;white-space:nowrap}
+  .wa-item-right{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:0 0 auto}
+  .qty-edit{
+    display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 6px;border-radius:8px;border:1px solid #C6DDBF;
+    background:var(--green-bg);color:var(--primary-dark);font:inherit;font-size:10.8px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .qty-edit .ic{width:10px;height:10px;color:#3F6B4B}
+  .wa-item-amt{font-size:10.8px;font-weight:900;color:#18291C;font-variant-numeric:tabular-nums;line-height:1.25}
+  .wa-item-rate{font-size:8.8px;color:#6E7E72;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  .wa-decide{background:#FFF8EF;border:1px solid #F0D0A8;border-radius:12px;padding:5px 8px 6px;margin-bottom:4px}
+  .wa-decide-top{display:flex;align-items:flex-start;gap:6px}
+  .wa-decide-ico{width:22px;height:22px;border-radius:7px;background:var(--tile-orange);color:#9A4400;display:grid;place-items:center;flex:0 0 auto}
+  .wa-decide-ico .ic{width:13px;height:13px}
+  .wa-decide-mid{flex:1;min-width:0}
+  .wa-decide-line{font-size:11.6px;font-weight:800;color:#2A1C0E;line-height:1.3}
+  .wa-decide-line b{font-weight:900}
+  .wa-decide-sub{font-size:9.4px;color:#755C44;line-height:1.35;margin-top:1px}
+  .wa-decide-actions{display:flex;align-items:center;gap:4px;margin-top:5px;flex-wrap:wrap}
+  .dbtn{
+    height:27px;padding:0 8px;border-radius:8px;border:1px solid transparent;font:inherit;font-size:9.5px;font-weight:900;
+    display:inline-flex;align-items:center;gap:3px;white-space:nowrap;line-height:1;
+  }
+  .dbtn .ic{width:11px;height:11px}
+  .dbtn.add{background:var(--primary-container);color:var(--primary-dark);border-color:#C5DDBE}
+  .dbtn.match{background:#fff;color:#2D4A36;border-color:#D4DFD1}
+  .dbtn.ignore{background:transparent;color:#6F7F73;padding:0 4px}
+
+  .wa-also{border:1px solid #E3EAE0;border-radius:12px;background:#fff;padding:1px 8px;margin-bottom:4px}
+  .wa-also-row{display:flex;align-items:flex-start;gap:6px;padding:3px 0;border-top:1px solid #F0F4EE}
+  .wa-also-row:first-child{border-top:none}
+  .wa-also-row .cbox{width:16px;height:16px;border-radius:4px;border-width:1.8px}
+  .wa-also-row .cbox .ic{width:10px;height:10px}
+  .wa-also-mid{flex:1;min-width:0}
+  .wa-also-name{font-size:8.2px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:#6A7A6E;line-height:1.3}
+  .wa-also-val{font-size:10.5px;font-weight:700;color:#1D3023;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wa-also-row.off .wa-also-val{color:#849287}
+  .wa-also-row.off .cbox{background:#fff;border-color:#A7B5AA}
+
+  /* no-match state */
+  .wa-nomatch{background:#FFF8EF;border:1px solid #F0D0A8;border-radius:12px;padding:8px}
+  .wa-nomatch-head{display:flex;align-items:flex-start;gap:7px}
+  .wa-nomatch-title{font-size:12.2px;font-weight:800;color:#2A1C0E;line-height:1.3}
+  .wa-nomatch-sub{font-size:9.8px;color:#755C44;line-height:1.4;margin-top:1px}
+  .wa-u-list{margin-top:7px;display:flex;flex-direction:column;gap:5px}
+  .wa-u-line{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1px solid #EEDFCB;border-radius:9px;padding:4px 5px 4px 8px}
+  .wa-u-line span{font-size:10.6px;font-weight:800;color:#2D2114;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wa-u-line .dbtn{height:24px;font-size:9px;padding:0 6px;flex:0 0 auto}
+  .wa-empty-tip{display:flex;align-items:flex-start;gap:6px;margin-top:7px;padding:7px 8px;border:1px solid #E3EAE0;border-radius:11px;background:#FAFCF9;font-size:9.8px;line-height:1.4;color:#5D6F61}
+  .wa-empty-tip .ic{width:13px;height:13px;color:#738579;margin-top:1px;flex:0 0 auto}
+  .wa-empty-tip b{color:#24392B;font-weight:800}
+
+  .wa-foot{flex:0 0 auto;border-top:1px solid var(--divider);padding:7px 12px 0;background:#fff}
+  .wa-stock-banner{
+    display:flex;align-items:flex-start;gap:5px;margin-bottom:6px;padding:5px 7px;border-radius:9px;background:var(--orange-bg);
+    border:1px solid #F2D2AD;color:#A04000;font-size:9.7px;font-weight:800;line-height:1.35;
+  }
+  .wa-stock-banner .ic{width:12px;height:12px;margin-top:1px;flex:0 0 auto}
+  .wa-btn-row{display:flex;gap:7px;align-items:center}
+  .wa-btn{
+    height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;font:inherit;
+    font-size:12.6px;font-weight:800;padding:0 9px;white-space:nowrap;line-height:1;
+  }
+  .wa-btn .ic{width:16px;height:16px}
+  .wa-btn.cancel{flex:0 0 86px;border:1px solid #E0E8DD;background:var(--surface-muted);color:#1C1B1F}
+  .wa-btn.primary{flex:1;min-width:0;background:var(--primary);color:#fff;box-shadow:0 2px 5px rgba(27,94,32,.22)}
+  .wa-btn.tonal{flex:1;min-width:0;background:var(--primary-container);color:var(--primary-dark);border:1px solid #C4DCBD}
+  .wa-foot .home-ind{height:14px;flex:0 0 14px}
+
+  .phone[data-wa="parsed"] .only-wa-none{display:none !important}
+  .phone[data-wa="none"] .only-wa-parsed{display:none !important}
+
   /* ============ MARKS ============ */
   .mark{position:relative;outline:2px solid var(--amber);outline-offset:2px;border-radius:inherit}
   .mark::after{
@@ -617,6 +774,10 @@
   <symbol id="i-basket" viewBox="0 0 24 24"><path d="M5 10h14l-1.5 9h-11L5 10z"/><path d="m8.5 10 3.5-6 3.5 6M9.5 14v2M14.5 14v2"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2L12 3.5z"/><path d="M12 9.5v4.5M12 17h.01"/></symbol>
 </svg>
 
 <div class="page">
@@ -626,7 +787,7 @@
     <div class="kicker">MandiMaster POS · Phone Orders · Speed &amp; clarity review</div>
     <h1>Take the order in fewer taps.</h1>
     <p class="hero-lead">
-      The current screen is already <b>offline-first, safe and thoughtful</b>. What still slows a live call is not a missing feature &mdash; it is <b>too many controls competing before the first item is added</b>, and a few colours and labels doing the wrong job. This proposal keeps every rule and every capability; it changes <b>what is visible, when, and in which colour</b>.
+      The current screen is already <b>offline-first, safe and thoughtful</b>. What still slows a live call is not a missing feature &mdash; it is <b>too many controls competing before the first item is added</b>, a few colours and labels doing the wrong job, and a <b>Paste WhatsApp sheet that parses well but gives the operator too little control</b> over what it found. This proposal keeps every rule and every capability; it changes <b>what is visible, when, and who is in charge</b>.
     </p>
     <div class="hero-stats">
       <div class="stat"><b>1</b><span>primary action per state</span></div>
@@ -637,22 +798,24 @@
       <span><i class="dot"></i>Mockup built from the current 360 &times; 760 dp phone screen</span>
       <span><i class="dot"></i>Fictional data: Umesh &middot; 3 items &middot; Rs 70</span>
       <span><i class="dot"></i>P0 = layout &amp; colour only, no behaviour change</span>
+      <span><i class="dot"></i>Includes the Paste WhatsApp sheet review</span>
     </div>
   </header>
 
   <nav class="jump" aria-label="Sections">
     <a href="#screens"><b>01</b>Proposed screens</a>
-    <a href="#priority"><b>02</b>Priority list</a>
-    <a href="#colour"><b>03</b>Colour rules</a>
-    <a href="#placement"><b>04</b>What moves where</a>
-    <a href="#closing"><b>05</b>What the operator feels</a>
+    <a href="#paste"><b>02</b>Paste WhatsApp sheet</a>
+    <a href="#priority"><b>03</b>Priority list</a>
+    <a href="#colour"><b>04</b>Colour rules</a>
+    <a href="#placement"><b>05</b>What moves where</a>
+    <a href="#closing"><b>06</b>What the operator feels</a>
   </nav>
 
   <!-- ================= 01 SCREENS ================= -->
   <section class="section" id="screens">
     <div class="sec-head"><span class="sec-num">01</span><h2>Four states, one job each</h2></div>
     <p class="sec-note">
-      Each phone is a real state of the same screen. Amber rings and numbers match the notes beside it. Toggle <b>Caller added / missing</b> under screen 02 to see the blocked state. Nothing about saving, validation, read-back, voice or the queue is removed.
+      Each phone is a real state of the same screen. Amber rings and numbers match the notes beside it. Toggle <b>Caller added / missing</b> under the Order in progress phone to see the blocked state. Nothing about saving, validation, read-back, voice or the queue is removed; the Paste WhatsApp sheet gets its own section below.
     </p>
 
     <div class="stage-grid">
@@ -1076,11 +1239,339 @@
     </div>
   </section>
 
-  <!-- ================= 02 PRIORITY ================= -->
-  <section class="section" id="priority">
-    <div class="sec-head"><span class="sec-num">02</span><h2>What to change, in order</h2></div>
+  <!-- ================= 02 PASTE WHATSAPP SHEET ================= -->
+  <section class="section" id="paste">
+    <div class="sec-head"><span class="sec-num">02</span><h2>The Paste WhatsApp sheet: from viewer to control panel</h2></div>
     <p class="sec-note">
-      Start with <b>P0</b>: these are subtraction and placement changes that need no new data, no schema and no change to save or validation rules. <b>P1</b> adds picker speed, including one small behaviour addition (one-tap usuals). <b>P2</b> is code-mode and copy polish.
+      Today the sheet reads the clipboard on open, fills a 4-line box and shows a read-only list with checkboxes. It <b>parses well</b>, but when it gets one line wrong the operator cannot fix it inside the sheet. Left is the current popup; right is the proposed one. Toggle <b>Parsed / Nothing matched</b> under the proposed phone to see both outcomes.
+    </p>
+    <div class="stage-grid">
+
+      <!-- CURRENT PASTE SHEET -->
+      <article class="stage">
+        <div class="stage-top">
+          <span class="tag alt">Today · Paste WhatsApp sheet</span>
+          <div class="stage-top-right"><span class="pill-soft">Auto-clipboard</span><span class="pill-soft">Parsed state</span></div>
+        </div>
+        <div class="stage-body">
+          <div class="phone-col">
+            <div class="phone" id="phone-paste-current">
+              <div class="screen sheet-screen">
+                <div class="statusbar">
+                  <span>11:55</span>
+                  <span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span> 4G <span class="battery"><i></i></span></span>
+                </div>
+                <div class="sheet-under">
+                  <div class="under-title">Phone Orders<span class="under-sub">New order</span></div>
+                  <span class="under-ico"><svg class="ic"><use href="#i-receipt"/></svg></span>
+                </div>
+                <div class="sheet-dim"></div>
+
+                <div class="wa-sheet">
+                  <div class="wa-grab"></div>
+                  <div class="wa-head current">
+                    <div class="wa-ico"><svg class="ic"><use href="#i-chat"/></svg></div>
+                    <div class="wa-titles">
+                      <div class="wa-kicker">Phone order</div>
+                      <div class="wa-title">Paste WhatsApp Order</div>
+                      <div class="wa-sub">3 of 3 matched</div>
+                    </div>
+                    <span class="wa-clip-btn"><svg class="ic"><use href="#i-clipboard"/></svg>Clipboard</span>
+                    <span class="wa-close"><svg class="ic"><use href="#i-x"/></svg></span>
+                  </div>
+
+                  <div class="wa-input-wrap">
+                    <div class="wa-textbox current">2kg bataka, 500g tameta, 1 judi kothmir
+Flat 402 Sunshine Heights, 6 pm
+thodi mirchi muki dejo plz
+2 judi unrecognisedlalbhaji<span class="wa-clear-abs"><svg class="ic"><use href="#i-x"/></svg></span></div>
+                  </div>
+
+                  <div class="wa-body">
+                    <div class="wa-meta-chips">
+                      <span class="wa-chip">Gujarati / Gujlish</span>
+                      <span class="wa-chip">2 chat lines skipped</span>
+                    </div>
+                    <div class="wa-label plain">Matched items (3)</div>
+                    <div class="wa-check-row">
+                      <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                      <div class="wa-check-mid">
+                        <div class="wa-check-name">Potato</div>
+                        <div class="wa-check-sub">2 kg &bull; Rs 60</div>
+                        <div class="wa-check-stock">Only ~1.2 kg left</div>
+                      </div>
+                    </div>
+                    <div class="wa-check-row">
+                      <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                      <div class="wa-check-mid">
+                        <div class="wa-check-name">Tomato</div>
+                        <div class="wa-check-sub">0.5 kg &bull; Rs 20</div>
+                      </div>
+                    </div>
+                    <div class="wa-check-row">
+                      <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                      <div class="wa-check-mid">
+                        <div class="wa-check-name">Coriander</div>
+                        <div class="wa-check-sub">1 bunch &bull; Rs 15</div>
+                      </div>
+                    </div>
+                    <div class="wa-info-box">Address: Flat 402 Sunshine Heights
+Time: 6 pm
+Note: Complimentary green chillies / curry leaves requested</div>
+                    <div class="wa-warn-box">Not auto-matched (check manually): 2 judi unrecognisedlalbhaji</div>
+                  </div>
+
+                  <div class="wa-foot">
+                    <div class="wa-stock-banner"><svg class="ic"><use href="#i-info"/></svg><span>1 item short &mdash; confirm substitute with customer</span></div>
+                    <div class="wa-btn-row">
+                      <span class="wa-btn cancel">Cancel</span>
+                      <span class="wa-btn primary"><svg class="ic"><use href="#i-check"/></svg>Add 3 item(s)</span>
+                    </div>
+                    <div class="home-ind"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <div class="notes-eyebrow">What is wrong today</div>
+            <div class="note"><span class="num">1</span><div><b>Crowded header.</b> Icon, a two-line title, a <b>Clipboard</b> button, close and drag handle all compete in one row. Clipboard is read automatically on open, so the extra Clipboard button adds a second, confusing paste affordance.</div></div>
+            <div class="note"><span class="num">2</span><div><b>The text box is a black box.</b> Clipboard text appears silently after 200ms; longer chats scroll inside a 4-line field; the language / “2 chat lines skipped” chips don’t say what was skipped or where the text came from.</div></div>
+            <div class="note"><span class="num">3</span><div><b>Items are read-only.</b> Only tick / untick is possible. The operator cannot see the source phrase, fix a wrong qty or unit, or change which product matched. “3 of 3 matched” ignores the unmatched line in its count.</div></div>
+            <div class="note"><span class="num">4</span><div><b>Unmatched lines are a dead end.</b> The orange strip says “check manually” with no action &mdash; the operator has to close the sheet, remember the text and add it elsewhere. Address, time and note auto-apply with no opt-out; an address silently switches the order to Delivery.</div></div>
+            <div class="note"><span class="num">5</span><div><b>Noisy footer.</b> The same stock warning appears under the row and again as a banner above the buttons. With zero matches the button is a disabled <b>Add 0 item(s)</b>; “item(s)” reads like a template.</div></div>
+            <div class="vs">
+              <div class="row"><span class="lab">Bottom line</span>Good at <b>reading</b> the chat; weak at letting the operator <b>correct</b> it. The sheet behaves like a preview, not a control panel.</div>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- PROPOSED PASTE SHEET -->
+      <article class="stage">
+        <div class="stage-top">
+          <span class="tag">Proposed · Paste WhatsApp sheet</span>
+          <div class="stage-top-right"><span class="pill-soft">In control</span><span class="pill-soft">Toggle state below</span></div>
+        </div>
+        <div class="stage-body">
+          <div class="phone-col">
+            <div class="phone" id="phone-paste-new" data-wa="parsed">
+              <div class="screen sheet-screen">
+                <div class="statusbar">
+                  <span>11:55</span>
+                  <span class="sb-right"><span class="bars"><i></i><i></i><i></i><i></i></span> 4G <span class="battery"><i></i></span></span>
+                </div>
+                <div class="sheet-under">
+                  <div class="under-title">Phone Orders<span class="under-sub">New order</span></div>
+                  <span class="under-ico"><svg class="ic"><use href="#i-receipt"/></svg></span>
+                </div>
+                <div class="sheet-dim"></div>
+
+                <div class="wa-sheet">
+                  <div class="wa-grab"></div>
+                  <div class="wa-head">
+                    <div class="wa-ico"><svg class="ic"><use href="#i-chat"/></svg></div>
+                    <div class="wa-titles">
+                      <div class="wa-kicker">Phone order</div>
+                      <div class="wa-title">Paste WhatsApp order</div>
+                      <div class="wa-sub only-wa-parsed">3 items ready &middot; 1 line needs attention</div>
+                      <div class="wa-sub amber only-wa-none">Nothing matched yet &middot; edit text or add unlisted</div>
+                    </div>
+                    <span class="wa-close"><svg class="ic"><use href="#i-x"/></svg></span>
+                  </div>
+
+                  <div class="wa-input-wrap">
+                    <div class="wa-input-top mark" data-n="1">
+                      <div class="wa-input-lab">WHATSAPP CHAT <span class="wa-source"><svg class="ic"><use href="#i-check"/></svg>From clipboard</span></div>
+                      <div class="wa-input-actions">
+                        <span class="wa-tiny"><svg class="ic"><use href="#i-clipboard"/></svg>Paste again</span>
+                        <span class="wa-tiny clear"><svg class="ic"><use href="#i-x"/></svg>Clear</span>
+                      </div>
+                    </div>
+                    <div class="wa-textbox clean tall only-wa-parsed">2kg bataka, 500g tameta, 1 judi kothmir
+Flat 402 Sunshine Heights, 6 pm
+thodi mirchi muki dejo plz
+2 judi unrecognisedlalbhaji</div>
+                    <div class="wa-textbox clean only-wa-none">2 judi ponk, 1 kg tuver lilva
+Flat 402 Sunshine Heights, 6 pm</div>
+                    <div class="wa-edit-hint"><svg class="ic"><use href="#i-edit"/></svg>Editable &mdash; results update as you type. Long chats wrap here; the sheet scrolls.</div>
+                  </div>
+
+                  <!-- parsed state body -->
+                  <div class="wa-body only-wa-parsed">
+                    <div class="wa-meta-chips">
+                      <span class="wa-chip">Gujarati / Gujlish</span>
+                      <span class="wa-chip warn">2 chat lines skipped</span>
+                    </div>
+                    <div class="wa-label"><span>Items found</span><b>3 ready</b></div>
+                    <div class="wa-items mark" data-n="2">
+                      <div class="wa-item">
+                        <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <div class="wa-item-mid">
+                          <div class="wa-item-name">Potato</div>
+                          <div class="wa-item-src">from <b>“2kg bataka”</b> &middot; Rs 30/kg</div>
+                          <div class="wa-item-stock">Only ~1.2 kg left today</div>
+                        </div>
+                        <div class="wa-item-right">
+                          <span class="qty-edit">2 kg <svg class="ic"><use href="#i-edit"/></svg></span>
+                          <span class="wa-item-amt">Rs 60</span>
+                        </div>
+                      </div>
+                      <div class="wa-item">
+                        <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <div class="wa-item-mid">
+                          <div class="wa-item-name">Tomato</div>
+                          <div class="wa-item-src">from <b>“500g tameta”</b> &middot; Rs 40/kg</div>
+                        </div>
+                        <div class="wa-item-right">
+                          <span class="qty-edit">0.5 kg <svg class="ic"><use href="#i-edit"/></svg></span>
+                          <span class="wa-item-amt">Rs 20</span>
+                        </div>
+                      </div>
+                      <div class="wa-item">
+                        <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <div class="wa-item-mid">
+                          <div class="wa-item-name">Coriander</div>
+                          <div class="wa-item-src">from <b>“1 judi kothmir”</b> &middot; Rs 15/bunch</div>
+                        </div>
+                        <div class="wa-item-right">
+                          <span class="qty-edit">1 bunch <svg class="ic"><use href="#i-edit"/></svg></span>
+                          <span class="wa-item-amt">Rs 15</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="wa-label amber"><span>Needs your call</span><b>1 line</b></div>
+                    <div class="wa-decide mark" data-n="3">
+                      <div class="wa-decide-top">
+                        <div class="wa-decide-ico"><svg class="ic"><use href="#i-alert"/></svg></div>
+                        <div class="wa-decide-mid">
+                          <div class="wa-decide-line"><b>“2 judi unrecognisedlalbhaji”</b></div>
+                          <div class="wa-decide-sub">Not in catalog &mdash; what is it?</div>
+                        </div>
+                      </div>
+                      <div class="wa-decide-actions">
+                        <span class="dbtn add"><svg class="ic"><use href="#i-plus"/></svg>Add as unlisted</span>
+                        <span class="dbtn match">Match item<svg class="ic"><use href="#i-chev-down"/></svg></span>
+                        <span class="dbtn ignore">Ignore</span>
+                      </div>
+                    </div>
+
+                    <div class="wa-label"><span>Also found</span><b>apply on add</b></div>
+                    <div class="wa-also mark" data-n="4">
+                      <div class="wa-also-row">
+                        <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <div class="wa-also-mid">
+                          <div class="wa-also-name">Delivery address &middot; switches to Delivery</div>
+                          <div class="wa-also-val">Flat 402, Sunshine Heights</div>
+                        </div>
+                      </div>
+                      <div class="wa-also-row">
+                        <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <div class="wa-also-mid">
+                          <div class="wa-also-name">Deliver by</div>
+                          <div class="wa-also-val">6 pm</div>
+                        </div>
+                      </div>
+                      <div class="wa-also-row">
+                        <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <div class="wa-also-mid">
+                          <div class="wa-also-name">Packer note</div>
+                          <div class="wa-also-val">Complimentary green chillies / curry leaves</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- nothing-matched state body -->
+                  <div class="wa-body only-wa-none">
+                    <div class="wa-meta-chips">
+                      <span class="wa-chip">Gujarati / Gujlish</span>
+                      <span class="wa-chip warn">0 items matched</span>
+                    </div>
+                    <div class="wa-label amber"><span>Not in catalog</span><b>2 lines</b></div>
+                    <div class="wa-nomatch">
+                      <div class="wa-nomatch-head">
+                        <div class="wa-decide-ico"><svg class="ic"><use href="#i-alert"/></svg></div>
+                        <div>
+                          <div class="wa-nomatch-title">No catalog item matched</div>
+                          <div class="wa-nomatch-sub">Nothing was lost &mdash; edit the text above, or add a line as an unlisted item.</div>
+                        </div>
+                      </div>
+                      <div class="wa-u-list">
+                        <div class="wa-u-line"><span>“2 judi ponk”</span><span class="dbtn add"><svg class="ic"><use href="#i-plus"/></svg>Add unlisted</span></div>
+                        <div class="wa-u-line"><span>“1 kg tuver lilva”</span><span class="dbtn add"><svg class="ic"><use href="#i-plus"/></svg>Add unlisted</span></div>
+                      </div>
+                    </div>
+                    <div class="wa-empty-tip"><svg class="ic"><use href="#i-info"/></svg><span><b>Faster next time:</b> one item per line with a simple name works best &mdash; e.g. “2kg bataka” or “1 judi kothmir”.</span></div>
+                    <div class="wa-label"><span>Also found</span><b>apply on add</b></div>
+                    <div class="wa-also">
+                      <div class="wa-also-row">
+                        <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <div class="wa-also-mid">
+                          <div class="wa-also-name">Delivery address &middot; switches to Delivery</div>
+                          <div class="wa-also-val">Flat 402, Sunshine Heights</div>
+                        </div>
+                      </div>
+                      <div class="wa-also-row">
+                        <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <div class="wa-also-mid">
+                          <div class="wa-also-name">Deliver by</div>
+                          <div class="wa-also-val">6 pm</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- parsed footer -->
+                  <div class="wa-foot only-wa-parsed mark" data-n="5">
+                    <div class="wa-btn-row">
+                      <span class="wa-btn cancel">Cancel</span>
+                      <span class="wa-btn primary"><svg class="ic"><use href="#i-check"/></svg>Add 3 items &middot; Rs 95</span>
+                    </div>
+                    <div class="home-ind"></div>
+                  </div>
+                  <!-- nothing-matched footer -->
+                  <div class="wa-foot only-wa-none">
+                    <div class="wa-btn-row">
+                      <span class="wa-btn cancel">Cancel</span>
+                      <span class="wa-btn primary"><svg class="ic"><use href="#i-plus"/></svg>Add unlisted item</span>
+                    </div>
+                    <div class="home-ind"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="state-toggle" role="group" aria-label="Paste result state">
+              <button type="button" class="on" data-wa-btn="parsed">Parsed</button>
+              <button type="button" data-wa-btn="none">Nothing matched</button>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <div class="notes-eyebrow">What the proposal fixes</div>
+            <div class="note"><span class="num">1</span><div><b>One header, clear source, real controls.</b> No Clipboard button in the header; the title fits on one line. The text block is labelled <b>From clipboard</b>, with <b>Paste again</b> and <b>Clear</b>, and says it is editable. The subtitle summarises the result: “3 items ready &middot; 1 line needs attention”.</div></div>
+            <div class="note"><span class="num">2</span><div><b>Every item shows its work.</b> See the source phrase (“2kg bataka”), rate, amount, a checkbox to skip it, and a tappable qty pill that opens the weight pad to fix quantity. Stock warnings stay inline once &mdash; no duplicate banner.</div></div>
+            <div class="note"><span class="num">3</span><div><b>The unmatched line becomes a decision.</b> “Needs your call” shows the raw line and three actions: <b>Add as unlisted</b>, <b>Match item</b> (catalog picker) or <b>Ignore</b>. In the <b>Nothing matched</b> state the footer offers <b>Add unlisted item</b> instead of a dead disabled button.</div></div>
+            <div class="note"><span class="num">4</span><div><b>Auto-filled details are opt-out.</b> Address, Deliver by and Packer note are ticked rows. Unticking Delivery address keeps the order Pickup, so nothing silently changes order type. Only ticked details are applied on Add.</div></div>
+            <div class="note"><span class="num">5</span><div><b>One footer, one action.</b> Cancel + <b>Add 3 items &middot; Rs 95</b>; the label and total follow the ticked rows, use proper “items” grammar, and never disable without a way forward. The body scrolls under the pinned footer; the keyboard shrinks the body, not the buttons.</div></div>
+            <div class="vs">
+              <div class="row"><span class="lab">Before</span>Unmatched line: read “check manually”, close sheet, remember text, add it by hand. Address: applied with no opt-out.</div>
+              <div class="row after"><span class="lab">After</span>Unmatched line: one tap to add as unlisted, match to a catalog item, or ignore. Address/time/note: ticked only if wanted.</div>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= 03 PRIORITY ================= -->
+  <section class="section" id="priority">
+    <div class="sec-head"><span class="sec-num">03</span><h2>What to change, in order</h2></div>
+    <p class="sec-note">
+      Start with <b>P0</b>: subtraction and placement changes that need no new data, no schema and no change to save or validation rules. <b>P1</b> adds picker speed and the Paste WhatsApp sheet controls, including two small behaviour additions (one-tap usuals and resolving an unmatched line in-sheet). <b>P2</b> is code-mode and copy polish.
     </p>
 
     <div class="prio-grid">
@@ -1127,8 +1618,8 @@
 
       <!-- P1 -->
       <div class="prio-col p1">
-        <div class="prio-head"><div class="prio-title"><span class="prio-dot"></span>Then picker speed</div><span class="prio-kicker">P1 · picking</span></div>
-        <div class="prio-sub">The biggest remaining time sink is choosing items while the caller is talking. These changes give the grid more room and make tools discoverable.</div>
+        <div class="prio-head"><div class="prio-title"><span class="prio-dot"></span>Then picker + paste</div><span class="prio-kicker">P1 · picking + sheet</span></div>
+        <div class="prio-sub">These give the grid more room, make tools discoverable, and turn the Paste WhatsApp sheet from a preview into something the operator can correct in place.</div>
 
         <div class="pitem">
           <div class="pitem-top"><span class="pnum">6</span><h3>Drop the default “Fast movers” strip</h3></div>
@@ -1156,6 +1647,20 @@
           <div class="ptext">Do not add a confirm step to the weight sheet: tapping <b>1 kg</b> already adds and closes in one tap. The sheet's kg / g / ₹ switch and one-tap amount chips are good; leave that flow alone.</div>
           <div class="pmeta"><span class="ptag keep">Keep as is</span><span class="ptag low">No work</span></div>
         </div>
+
+        <div class="pitem">
+          <div class="pitem-top"><span class="pnum">10</span><h3>Paste sheet: one header, clear input controls</h3></div>
+          <div class="ptext">Remove the header <b>Clipboard</b> button (clipboard is already read on open). Label the block <b>From clipboard</b>, add <b>Paste again</b> / <b>Clear</b>, let long text wrap or scroll the sheet, and make the header subtitle summarise the real state: “3 items ready · 1 line needs attention”.</div>
+          <div class="change"><span class="from">Crowded header + silent 4-line auto-fill</span><span class="to">Clear source, explicit paste/clear, editable text</span></div>
+          <div class="pmeta"><span class="ptag low">Low effort</span><span class="ptag med">Medium impact</span></div>
+        </div>
+
+        <div class="pitem">
+          <div class="pitem-top"><span class="pnum">11</span><h3>Paste sheet: make every parsed line actionable</h3></div>
+          <div class="ptext">Show the source phrase and a tappable qty pill per matched item. Turn the unmatched orange strip into a decision card: <b>Add as unlisted</b>, <b>Match item</b>, <b>Ignore</b>. Show address / time / note as opt-out ticks. Footer becomes <b>Add 3 items · Rs 95</b>; with zero matches show <b>Add unlisted item</b>, never a disabled <b>Add 0 item(s)</b>.</div>
+          <div class="change"><span class="from">Read-only checkboxes + “check manually” dead end</span><span class="to">Fix qty, resolve misses and opt out of details in-sheet</span></div>
+          <div class="pmeta"><span class="ptag med">Medium effort</span><span class="ptag high">High impact</span></div>
+        </div>
       </div>
 
       <!-- P2 -->
@@ -1164,30 +1669,30 @@
         <div class="prio-sub">Small cleanups that make the remaining states feel as considered as the main form.</div>
 
         <div class="pitem">
-          <div class="pitem-top"><span class="pnum">10</span><h3>Declutter code mode</h3></div>
+          <div class="pitem-top"><span class="pnum">12</span><h3>Declutter code mode</h3></div>
           <div class="ptext">Show the last-added tape only after an add. Remove the empty hint card, the separate Clear Code row, the helper sentence, the blank prefix spacer and the duplicate footer. Neutral CLR / Undo; keep the keypad anchored low with Add directly under it.</div>
           <div class="change"><span class="from">Tape + Clear Code + helper + footer ≈ 150px</span><span class="to">Code box, preview, keypad, Add — no scroll</span></div>
           <div class="pmeta"><span class="ptag low">Low effort</span><span class="ptag med">Medium impact</span></div>
         </div>
 
         <div class="pitem">
-          <div class="pitem-top"><span class="pnum">11</span><h3>Copy &amp; touch audit</h3></div>
+          <div class="pitem-top"><span class="pnum">13</span><h3>Copy &amp; touch audit</h3></div>
           <div class="ptext">Pluralise properly (“1 item / 3 items”), keep “Paste WhatsApp” as the consistent label for that action, keep helper text at 4.5:1 contrast, and keep every remove / contacts / mic / send target at 48dp. On Delivery, keep address and Deliver by inline and required &mdash; they are not optional like time/note on Pickup.</div>
           <div class="pmeta"><span class="ptag low">Low effort</span><span class="ptag med">Medium impact</span></div>
         </div>
 
         <div class="pitem">
-          <div class="pitem-top"><span class="pnum">12</span><h3>Leave these alone</h3></div>
-          <div class="ptext">The read-back sheet with its hero total, offline-first local save + retry banner, queue badge and ready strip, history doorway, swipe-to-delete + red bin, stock cues on tiles and lines, and the green app bar. They already earn their place.</div>
+          <div class="pitem-top"><span class="pnum">14</span><h3>Leave these alone</h3></div>
+          <div class="ptext">The read-back sheet with its hero total, offline-first local save + retry banner, queue badge and ready strip, history doorway, swipe-to-delete + red bin, stock cues on tiles and lines, auto-read clipboard on sheet open, the parser itself, and the green app bar. They already earn their place.</div>
           <div class="pmeta"><span class="ptag keep">Keep as is</span><span class="ptag low">No work</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 03 COLOUR ================= -->
+  <!-- ================= 04 COLOUR ================= -->
   <section class="section" id="colour">
-    <div class="sec-head"><span class="sec-num">03</span><h2>Colour: keep the green, tighten the meaning</h2></div>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Colour: keep the green, tighten the meaning</h2></div>
     <p class="sec-note">
       The palette is already right for a vegetable shop &mdash; the problem is a few places using orange or green for the wrong job. These are the existing tokens; no re-brand is needed.
     </p>
@@ -1200,21 +1705,21 @@
             <div class="swatch-color" style="background:#2E7D32;color:#fff">A</div>
             <div>
               <div class="swatch-name">Forward / selected / money-ok <code>#2E7D32</code></div>
-              <div class="swatch-use"><b>Add items</b> on an empty order, <b>Send to pack</b> when ready, <b>View order</b>, selected tile border, qty badge, estimated total. One filled green per view.</div>
+              <div class="swatch-use"><b>Add items</b> on an empty order, <b>Send to pack</b> when ready, <b>View order</b>, <b>Add 3 items &middot; Rs 95</b> in the paste sheet, selected tile border, qty badge, estimated total. One filled green per view.</div>
             </div>
           </div>
           <div class="swatch">
             <div class="swatch-color" style="background:#DCEDC8;color:#1B5E20">B</div>
             <div>
               <div class="swatch-name">Secondary action <code>#DCEDC8</code> + <code>#1B5E20</code></div>
-              <div class="swatch-use"><b>Add items</b> once lines exist, <b># Code</b> button, count pill, usual chips, selected segment. Clearly actionable, clearly not final.</div>
+              <div class="swatch-use"><b>Add items</b> once lines exist, <b># Code</b> button, count pill, usual chips, qty-edit pill, “From clipboard” chip, selected segment. Clearly actionable, clearly not final.</div>
             </div>
           </div>
           <div class="swatch">
             <div class="swatch-color" style="background:#FFF3E0;color:#E65100;border-color:#F3D2AC">C</div>
             <div>
               <div class="swatch-name">Warning / pending / udhaar <code>#E65100</code></div>
-              <div class="swatch-use">Missing caller hint, pending-sync banner, udhaar balance, low stock. <b>Not</b> for CLR, Undo, Clear Code or decorative bands.</div>
+              <div class="swatch-use">Missing caller hint, pending-sync banner, udhaar balance, low stock, and the paste sheet’s <b>“Needs your call”</b> unmatched line. <b>Not</b> for CLR, Undo, Clear Code or decorative bands.</div>
             </div>
           </div>
           <div class="swatch">
@@ -1250,14 +1755,17 @@
           <div class="retire-item"><span class="x">&times;</span><div><b>Grey disabled Send + blocker line on an empty order.</b> <span class="arw">&rarr;</span> hidden until one item exists.</div></div>
           <div class="retire-item"><span class="x">&times;</span><div><b>“Name or full number” pill.</b> <span class="arw">&rarr;</span> removed; the phone hint and inline validation already teach the rule.</div></div>
           <div class="retire-item"><span class="x">&times;</span><div><b>Duplicate filled-green buttons in code mode.</b> <span class="arw">&rarr;</span> Add is the only green; footer is removed.</div></div>
+          <div class="retire-item"><span class="x">&times;</span><div><b>Header “Clipboard” button on the paste sheet.</b> <span class="arw">&rarr;</span> clipboard is already read on open; put Paste again / Clear on the input block.</div></div>
+          <div class="retire-item"><span class="x">&times;</span><div><b>“Not auto-matched (check manually)” orange strip.</b> <span class="arw">&rarr;</span> amber decision card with Add as unlisted / Match item / Ignore.</div></div>
+          <div class="retire-item"><span class="x">&times;</span><div><b>Disabled “Add 0 item(s)” and the duplicate stock banner.</b> <span class="arw">&rarr;</span> Add unlisted item when nothing matched; stock cue inline only.</div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 04 PLACEMENT ================= -->
+  <!-- ================= 05 PLACEMENT ================= -->
   <section class="section" id="placement">
-    <div class="sec-head"><span class="sec-num">04</span><h2>What moves, what goes, what stays</h2></div>
+    <div class="sec-head"><span class="sec-num">05</span><h2>What moves, what goes, what stays</h2></div>
     <p class="sec-note">A quick checklist for implementation. Anything in <b>Keep</b> is deliberately untouched &mdash; this is a focus pass, not a rewrite.</p>
     <div class="map-grid">
       <div class="map-col remove">
@@ -1275,6 +1783,7 @@
           <li><span class="tick">&times;</span><div><b>App-bar search &amp; dialpad icons</b> on the picker.</div></li>
           <li><span class="tick">&times;</span><div><b>Empty code tape hint, Clear Code row, helper copy, code-mode footer.</b></div></li>
           <li><span class="tick">&times;</span><div><b>“item(s)” copy</b>; use item / items.</div></li>
+          <li><span class="tick">&times;</span><div><b>Paste sheet:</b> header Clipboard button, “Matched items (N)” + “N of N matched” duplicate count, “Not auto-matched (check manually)” strip, disabled “Add 0 item(s)”, duplicate footer stock banner.</div></li>
         </ul>
       </div>
       <div class="map-col move">
@@ -1290,6 +1799,7 @@
           <li><span class="tick">&rarr;</span><div><b>Running count + total</b> &rarr; app-bar subtitle once; footer just says View order.</div></li>
           <li><span class="tick">&rarr;</span><div><b>Missing-caller cue</b> &rarr; into the collapsed summary in amber; keep blocker line only when blocked.</div></li>
           <li><span class="tick">&rarr;</span><div><b>Usuals</b> &rarr; a compact one-tap chip row shown only for a known caller.</div></li>
+          <li><span class="tick">&rarr;</span><div><b>Paste sheet:</b> Paste again / Clear &rarr; input block; source phrase + qty-edit pill &rarr; each item row; stock cue &rarr; inline only; address / time / note &rarr; checkable “Also found” rows.</div></li>
         </ul>
       </div>
       <div class="map-col keep">
@@ -1306,25 +1816,27 @@
           <li><span class="tick">&#10003;</span><div><b>Swipe-to-delete + red outline bin, 48dp targets.</b></div></li>
           <li><span class="tick">&#10003;</span><div><b>3-column dense product grid, selected border, qty badge, low/out stock cues.</b></div></li>
           <li><span class="tick">&#10003;</span><div><b>Voice mic docked in the picker footer</b> in grid mode, as today.</div></li>
+          <li><span class="tick">&#10003;</span><div><b>Paste sheet foundations:</b> auto-read clipboard on open, language / skipped chips, the parser, include checkboxes, non-blocking stock warnings, and the existing header/footer sheet pattern.</div></li>
         </ul>
         <div class="map-foot"><b>Rule of thumb:</b> if a control does not help take the order, read back the total, or keep it safe offline, it should not be on the first viewport.</div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 05 CLOSING ================= -->
+  <!-- ================= 06 CLOSING ================= -->
   <section class="closing" id="closing">
     <div>
       <h2>What the operator should feel</h2>
       <p>
-        The win is not a new feature. It is that the screen stops asking the operator to make decisions about the <b>interface</b> while they are making decisions about the <b>order</b>. P0 changes are small, local and reversible; P1 is where the measurable picker speed comes from.
+        The win is not a new feature. It is that the screen stops asking the operator to make decisions about the <b>interface</b> while they are making decisions about the <b>order</b> &mdash; and when the WhatsApp paste gets a line wrong, the sheet lets them fix it right there. P0 changes are small, local and reversible; P1 is where the measurable picker speed and paste-sheet control come from.
       </p>
     </div>
     <div class="feels">
       <div class="feel"><span class="k">1</span><div><b>First open:</b> one obvious green button in the thumb zone &mdash; Add items. No grey dead button, no scolding line.</div></div>
       <div class="feel"><span class="k">2</span><div><b>Mid-call:</b> items are the screen. Caller is one compact line until needed, and says exactly what is missing.</div></div>
       <div class="feel"><span class="k">3</span><div><b>Picking:</b> a full extra row of produce; search, filter and # Code are labelled words; usuals repeat in one tap.</div></div>
-      <div class="feel"><span class="k">4</span><div><b>Code entry:</b> keypad and Add sit under the thumb with no scroll, and orange only appears when something needs attention.</div></div>
+      <div class="feel"><span class="k">4</span><div><b>Pasting:</b> sees what was understood, fixes a qty or an unmatched line in place, and nothing switches to Delivery without a tick.</div></div>
+      <div class="feel"><span class="k">5</span><div><b>Code entry:</b> keypad and Add sit under the thumb with no scroll, and orange only appears when something needs attention.</div></div>
     </div>
   </section>
 
@@ -1337,15 +1849,19 @@
 
 <script>
   (function(){
-    var phone = document.getElementById('phone-progress');
-    var buttons = document.querySelectorAll('[data-caller-btn]');
-    buttons.forEach(function(btn){
-      btn.addEventListener('click', function(){
-        if (!phone) return;
-        phone.setAttribute('data-caller', btn.getAttribute('data-caller-btn'));
-        buttons.forEach(function(b){ b.classList.toggle('on', b === btn); });
+    function wireToggle(phoneId, attr, selector){
+      var phone = document.getElementById(phoneId);
+      var buttons = document.querySelectorAll(selector);
+      buttons.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if (!phone) return;
+          phone.setAttribute(attr, btn.getAttribute(selector === '[data-caller-btn]' ? 'data-caller-btn' : 'data-wa-btn'));
+          buttons.forEach(function(b){ b.classList.toggle('on', b === btn); });
+        });
       });
-    });
+    }
+    wireToggle('phone-progress', 'data-caller', '[data-caller-btn]');
+    wireToggle('phone-paste-new', 'data-wa', '[data-wa-btn]');
   })();
 </script>
 </body>
