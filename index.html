@@ -486,6 +486,12 @@
   /* current sheet rows */
   .wa-check-row{display:flex;align-items:flex-start;gap:7px;padding:6px 1px;border-bottom:1px solid #EEF2EC}
   .wa-check-row:last-child{border-bottom:none}
+  .wa-thumb{
+    width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:19px;line-height:1;flex:0 0 auto;
+    border:1px solid rgba(0,0,0,.07);margin-top:1px;
+  }
+  .wa-thumb.alert{background:#fff;border-color:#EECFA6;color:#B45309}
+  .wa-thumb.alert .ic{width:16px;height:16px}
   .cbox{width:18px;height:18px;border-radius:4px;border:2px solid var(--primary);background:var(--primary);display:grid;place-items:center;color:#fff;flex:0 0 auto;margin-top:1px}
   .cbox .ic{width:11px;height:11px;stroke-width:2.8}
   .cbox.off{background:#fff;border-color:#A7B5AA}
@@ -515,7 +521,8 @@
   .wa-item-rate{font-size:8.8px;color:#6E7E72;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
 
   .wa-decide{background:#FFF8EF;border:1px solid #F0D0A8;border-radius:12px;padding:5px 8px 6px;margin-bottom:4px}
-  .wa-decide-top{display:flex;align-items:flex-start;gap:6px}
+  .wa-decide-top{display:flex;align-items:center;gap:7px}
+  .wa-decide-top .wa-thumb,.wa-nomatch-head .wa-thumb{margin-top:0;width:30px;height:30px;border-radius:9px}
   .wa-decide-ico{width:22px;height:22px;border-radius:7px;background:var(--tile-orange);color:#9A4400;display:grid;place-items:center;flex:0 0 auto}
   .wa-decide-ico .ic{width:13px;height:13px}
   .wa-decide-mid{flex:1;min-width:0}
@@ -545,12 +552,17 @@
 
   /* no-match state */
   .wa-nomatch{background:#FFF8EF;border:1px solid #F0D0A8;border-radius:12px;padding:8px}
-  .wa-nomatch-head{display:flex;align-items:flex-start;gap:7px}
+  .wa-nomatch-head{display:flex;align-items:center;gap:7px}
   .wa-nomatch-title{font-size:12.2px;font-weight:800;color:#2A1C0E;line-height:1.3}
   .wa-nomatch-sub{font-size:9.8px;color:#755C44;line-height:1.4;margin-top:1px}
   .wa-u-list{margin-top:7px;display:flex;flex-direction:column;gap:5px}
-  .wa-u-line{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1px solid #EEDFCB;border-radius:9px;padding:4px 5px 4px 8px}
-  .wa-u-line span{font-size:10.6px;font-weight:800;color:#2D2114;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wa-u-line{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1px solid #EEDFCB;border-radius:9px;padding:4px 5px 4px 6px}
+  .wa-u-left{display:flex;align-items:center;gap:6px;min-width:0}
+  .wa-u-thumb{
+    width:22px;height:22px;border-radius:7px;background:#FFF3E0;border:1px solid #EED3AE;color:#9A4400;
+    display:grid;place-items:center;font-size:11px;font-weight:900;flex:0 0 auto;line-height:1;
+  }
+  .wa-u-text{font-size:10.6px;font-weight:800;color:#2D2114;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .wa-u-line .dbtn{height:24px;font-size:9px;padding:0 6px;flex:0 0 auto}
   .wa-empty-tip{display:flex;align-items:flex-start;gap:6px;margin-top:7px;padding:7px 8px;border:1px solid #E3EAE0;border-radius:11px;background:#FAFCF9;font-size:9.8px;line-height:1.4;color:#5D6F61}
   .wa-empty-tip .ic{width:13px;height:13px;color:#738579;margin-top:1px;flex:0 0 auto}
@@ -1338,7 +1350,7 @@ Note: Complimentary green chillies / curry leaves requested</div>
             <div class="notes-eyebrow">What is wrong today</div>
             <div class="note"><span class="num">1</span><div><b>Crowded header.</b> Icon, a two-line title, a <b>Clipboard</b> button, close and drag handle all compete in one row. Clipboard is read automatically on open, so the extra Clipboard button adds a second, confusing paste affordance.</div></div>
             <div class="note"><span class="num">2</span><div><b>The text box is a black box.</b> Clipboard text appears silently after 200ms; longer chats scroll inside a 4-line field; the language / “2 chat lines skipped” chips don’t say what was skipped or where the text came from.</div></div>
-            <div class="note"><span class="num">3</span><div><b>Items are read-only.</b> Only tick / untick is possible. The operator cannot see the source phrase, fix a wrong qty or unit, or change which product matched. “3 of 3 matched” ignores the unmatched line in its count.</div></div>
+            <div class="note"><span class="num">3</span><div><b>Items are read-only and text-only.</b> Rows show only name, qty and amount &mdash; no product picture, so a long list is slow to scan. Only tick / untick is possible: the operator cannot see the source phrase, fix a wrong qty or unit, or change which product matched. “3 of 3 matched” ignores the unmatched line in its count.</div></div>
             <div class="note"><span class="num">4</span><div><b>Unmatched lines are a dead end.</b> The orange strip says “check manually” with no action &mdash; the operator has to close the sheet, remember the text and add it elsewhere. Address, time and note auto-apply with no opt-out; an address silently switches the order to Delivery.</div></div>
             <div class="note"><span class="num">5</span><div><b>Noisy footer.</b> The same stock warning appears under the row and again as a banner above the buttons. With zero matches the button is a disabled <b>Add 0 item(s)</b>; “item(s)” reads like a template.</div></div>
             <div class="vs">
@@ -1408,6 +1420,7 @@ Flat 402 Sunshine Heights, 6 pm</div>
                     <div class="wa-items mark" data-n="2">
                       <div class="wa-item">
                         <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <span class="wa-thumb" style="background:#FBF1E4">🥔</span>
                         <div class="wa-item-mid">
                           <div class="wa-item-name">Potato</div>
                           <div class="wa-item-src">from <b>“2kg bataka”</b> &middot; Rs 30/kg</div>
@@ -1420,6 +1433,7 @@ Flat 402 Sunshine Heights, 6 pm</div>
                       </div>
                       <div class="wa-item">
                         <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <span class="wa-thumb" style="background:#FDEFEA">🍅</span>
                         <div class="wa-item-mid">
                           <div class="wa-item-name">Tomato</div>
                           <div class="wa-item-src">from <b>“500g tameta”</b> &middot; Rs 40/kg</div>
@@ -1431,6 +1445,7 @@ Flat 402 Sunshine Heights, 6 pm</div>
                       </div>
                       <div class="wa-item">
                         <span class="cbox"><svg class="ic"><use href="#i-check"/></svg></span>
+                        <span class="wa-thumb" style="background:#EEF8EE">🌿</span>
                         <div class="wa-item-mid">
                           <div class="wa-item-name">Coriander</div>
                           <div class="wa-item-src">from <b>“1 judi kothmir”</b> &middot; Rs 15/bunch</div>
@@ -1445,10 +1460,10 @@ Flat 402 Sunshine Heights, 6 pm</div>
                     <div class="wa-label amber"><span>Needs your call</span><b>1 line</b></div>
                     <div class="wa-decide mark" data-n="3">
                       <div class="wa-decide-top">
-                        <div class="wa-decide-ico"><svg class="ic"><use href="#i-alert"/></svg></div>
+                        <div class="wa-thumb alert"><svg class="ic"><use href="#i-alert"/></svg></div>
                         <div class="wa-decide-mid">
                           <div class="wa-decide-line"><b>“2 judi unrecognisedlalbhaji”</b></div>
-                          <div class="wa-decide-sub">Not in catalog &mdash; what is it?</div>
+                          <div class="wa-decide-sub">No picture match &mdash; not in catalog. What is it?</div>
                         </div>
                       </div>
                       <div class="wa-decide-actions">
@@ -1493,15 +1508,15 @@ Flat 402 Sunshine Heights, 6 pm</div>
                     <div class="wa-label amber"><span>Not in catalog</span><b>2 lines</b></div>
                     <div class="wa-nomatch">
                       <div class="wa-nomatch-head">
-                        <div class="wa-decide-ico"><svg class="ic"><use href="#i-alert"/></svg></div>
+                        <div class="wa-thumb alert"><svg class="ic"><use href="#i-alert"/></svg></div>
                         <div>
                           <div class="wa-nomatch-title">No catalog item matched</div>
                           <div class="wa-nomatch-sub">Nothing was lost &mdash; edit the text above, or add a line as an unlisted item.</div>
                         </div>
                       </div>
                       <div class="wa-u-list">
-                        <div class="wa-u-line"><span>“2 judi ponk”</span><span class="dbtn add"><svg class="ic"><use href="#i-plus"/></svg>Add unlisted</span></div>
-                        <div class="wa-u-line"><span>“1 kg tuver lilva”</span><span class="dbtn add"><svg class="ic"><use href="#i-plus"/></svg>Add unlisted</span></div>
+                        <div class="wa-u-line"><span class="wa-u-left"><span class="wa-u-thumb">?</span><span class="wa-u-text">“2 judi ponk”</span></span><span class="dbtn add"><svg class="ic"><use href="#i-plus"/></svg>Add unlisted</span></div>
+                        <div class="wa-u-line"><span class="wa-u-left"><span class="wa-u-thumb">?</span><span class="wa-u-text">“1 kg tuver lilva”</span></span><span class="dbtn add"><svg class="ic"><use href="#i-plus"/></svg>Add unlisted</span></div>
                       </div>
                     </div>
                     <div class="wa-empty-tip"><svg class="ic"><use href="#i-info"/></svg><span><b>Faster next time:</b> one item per line with a simple name works best &mdash; e.g. “2kg bataka” or “1 judi kothmir”.</span></div>
@@ -1552,7 +1567,7 @@ Flat 402 Sunshine Heights, 6 pm</div>
           <aside class="notes">
             <div class="notes-eyebrow">What the proposal fixes</div>
             <div class="note"><span class="num">1</span><div><b>One header, clear source, real controls.</b> No Clipboard button in the header; the title fits on one line. The text block is labelled <b>From clipboard</b>, with <b>Paste again</b> and <b>Clear</b>, and says it is editable. The subtitle summarises the result: “3 items ready &middot; 1 line needs attention”.</div></div>
-            <div class="note"><span class="num">2</span><div><b>Every item shows its work.</b> See the source phrase (“2kg bataka”), rate, amount, a checkbox to skip it, and a tappable qty pill that opens the weight pad to fix quantity. Stock warnings stay inline once &mdash; no duplicate banner.</div></div>
+            <div class="note"><span class="num">2</span><div><b>Every item shows its picture and its work.</b> Same image style as the picker and order lines: emoji on a produce-colour tile (a “?” tile for an unmatched line), plus the source phrase (“2kg bataka”), rate, amount, a checkbox to skip it and a tappable qty pill that opens the weight pad. Stock warnings stay inline once &mdash; no duplicate banner.</div></div>
             <div class="note"><span class="num">3</span><div><b>The unmatched line becomes a decision.</b> “Needs your call” shows the raw line and three actions: <b>Add as unlisted</b>, <b>Match item</b> (catalog picker) or <b>Ignore</b>. In the <b>Nothing matched</b> state the footer offers <b>Add unlisted item</b> instead of a dead disabled button.</div></div>
             <div class="note"><span class="num">4</span><div><b>Auto-filled details are opt-out.</b> Address, Deliver by and Packer note are ticked rows. Unticking Delivery address keeps the order Pickup, so nothing silently changes order type. Only ticked details are applied on Add.</div></div>
             <div class="note"><span class="num">5</span><div><b>One footer, one action.</b> Cancel + <b>Add 3 items &middot; Rs 95</b>; the label and total follow the ticked rows, use proper “items” grammar, and never disable without a way forward. The body scrolls under the pinned footer; the keyboard shrinks the body, not the buttons.</div></div>
@@ -1657,7 +1672,7 @@ Flat 402 Sunshine Heights, 6 pm</div>
 
         <div class="pitem">
           <div class="pitem-top"><span class="pnum">11</span><h3>Paste sheet: make every parsed line actionable</h3></div>
-          <div class="ptext">Show the source phrase and a tappable qty pill per matched item. Turn the unmatched orange strip into a decision card: <b>Add as unlisted</b>, <b>Match item</b>, <b>Ignore</b>. Show address / time / note as opt-out ticks. Footer becomes <b>Add 3 items · Rs 95</b>; with zero matches show <b>Add unlisted item</b>, never a disabled <b>Add 0 item(s)</b>.</div>
+          <div class="ptext">Show the same product image style as the picker/order lines, plus the source phrase and a tappable qty pill per matched item; unmatched lines get a placeholder “?” tile. Turn the unmatched orange strip into a decision card: <b>Add as unlisted</b>, <b>Match item</b>, <b>Ignore</b>. Show address / time / note as opt-out ticks. Footer becomes <b>Add 3 items · Rs 95</b>; with zero matches show <b>Add unlisted item</b>, never a disabled <b>Add 0 item(s)</b>.</div>
           <div class="change"><span class="from">Read-only checkboxes + “check manually” dead end</span><span class="to">Fix qty, resolve misses and opt out of details in-sheet</span></div>
           <div class="pmeta"><span class="ptag med">Medium effort</span><span class="ptag high">High impact</span></div>
         </div>
@@ -1799,7 +1814,7 @@ Flat 402 Sunshine Heights, 6 pm</div>
           <li><span class="tick">&rarr;</span><div><b>Running count + total</b> &rarr; app-bar subtitle once; footer just says View order.</div></li>
           <li><span class="tick">&rarr;</span><div><b>Missing-caller cue</b> &rarr; into the collapsed summary in amber; keep blocker line only when blocked.</div></li>
           <li><span class="tick">&rarr;</span><div><b>Usuals</b> &rarr; a compact one-tap chip row shown only for a known caller.</div></li>
-          <li><span class="tick">&rarr;</span><div><b>Paste sheet:</b> Paste again / Clear &rarr; input block; source phrase + qty-edit pill &rarr; each item row; stock cue &rarr; inline only; address / time / note &rarr; checkable “Also found” rows.</div></li>
+          <li><span class="tick">&rarr;</span><div><b>Paste sheet:</b> Paste again / Clear &rarr; input block; product thumbnail + source phrase + qty-edit pill &rarr; each item row (“?” tile for unmatched); stock cue &rarr; inline only; address / time / note &rarr; checkable “Also found” rows.</div></li>
         </ul>
       </div>
       <div class="map-col keep">
